@@ -1,0 +1,15 @@
+[
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"kite"},"output":{"definition":"A toy flown on a string."},"expect":"accept"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"风筝"},"output":{"definition":"用线牵着放飞的玩具。"},"expect":"accept"},
+  {"connector":"dictionary","operation":"lookup","caller":"agent","input":{"term":"kite"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"widget","input":{"term":"kite"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"script","input":{"term":"kite"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"automation","input":{"term":"kite"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":""},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"abcdefghijklmnopqrstuvwxyzabcdefghijklmnopqrstuvwxyzabcdefghijklm"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"kite","targetDeviceID":"another"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"kite","resource":"another"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"kite"},"output":{"definition":"Example","path":"private"},"expect":"deny"},
+  {"connector":"dictionary","operation":"lookup","caller":"view","input":{"term":"kite"},"output":{},"expect":"deny"}
+]

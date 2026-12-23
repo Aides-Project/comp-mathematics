@@ -1,0 +1,12 @@
+{
+  "component.name": "OAuth 示例",
+  "component.description": "从模拟服务读取一条标题。",
+  "connector.demo.name": "示例账户",
+  "view.panel.name": "示例标题",
+  "panel.accessibility": "使用所选示例账户读取标题。",
+  "panel.instructions": "请连接测试账户并选择相应的绑定。这里只显示标题。",
+  "panel.empty": "暂无标题。",
+  "panel.error": "请检查服务是否可用，以及所选账户是否有读取权限。",
+  "action.items": "读取标题",
+  "field.title": "标题"
+}

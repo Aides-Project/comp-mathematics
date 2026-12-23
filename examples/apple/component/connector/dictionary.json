@@ -1,0 +1,31 @@
+{
+  "resources": [{ "id": "apple", "type": "resource" }],
+  "operations": [
+    {
+      "id": "lookup",
+      "name": "Look up a term",
+      "input": {
+        "type": "object",
+        "properties": { "term": { "type": "string", "minLength": 1, "maxLength": 64 } },
+        "required": ["term"],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": { "definition": { "type": "string" } },
+        "required": ["definition"],
+        "additionalProperties": false
+      },
+      "effects": ["read"],
+      "resources": ["apple"],
+      "availability": ["view"],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "apple",
+        "profile": { "id": "apple.dictionary" },
+        "action": "read"
+      }
+    }
+  ]
+}

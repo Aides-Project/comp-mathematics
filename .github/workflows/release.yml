@@ -1,0 +1,15 @@
+name: Release
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: read
+jobs:
+  official:
+    if: github.repository_owner_id == '368857922'
+    uses: Aides-Project/components/.github/workflows/check.yml@f2e094764acd8a3b23902e90431e4d6588d29020
+  independent:
+    if: github.repository_owner_id != '368857922'
+    permissions:
+      contents: write
+    uses: Aides-Project/components/.github/workflows/release.yml@f2e094764acd8a3b23902e90431e4d6588d29020

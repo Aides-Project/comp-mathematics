@@ -1,0 +1,12 @@
+{
+  "component.name": "Word lookup example",
+  "component.description": "Look up one term on the selected Mac.",
+  "connector.dictionary.name": "System dictionary",
+  "view.panel.name": "Word lookup",
+  "panel.accessibility": "Enter a term to look it up in the system dictionary on the selected Mac.",
+  "panel.empty": "No definition found.",
+  "panel.error": "Check the selected Mac and its dictionary settings.",
+  "field.term": "Word or phrase",
+  "action.lookup": "Look up",
+  "field.definition": "Definition"
+}
