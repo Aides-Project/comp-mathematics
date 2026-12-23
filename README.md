@@ -10,6 +10,12 @@ Enable **Calculations** in the current Area and bind **Functions** or **Scatter 
 
 Select **Scatter Plot** for up to 256 decimal x,y pairs, one pair per line. Use the chart controls to zoom, inspect exact sample coordinates in a table or explicitly save a PNG or CSV. The CSV includes sampled points, segment breaks and any detected crossings. The formula is generated from the parsed expression and displayed using the host’s restricted TeX subset.
 
+## Open an existing Grapher document
+
+The independent **Grapher Documents** connector uses the host’s Apple files capability (version 1). Bind it separately to **Open in Grapher** and select the existing local .gcx file on the intended Mac. Prefer choosing the single file. Selecting a folder lets this View list its metadata. Only the host can use the selected reference and current file version. Review the document and target Mac before confirming. This can bring Grapher to the foreground.
+
+The calculator cannot call this connector. No script reads a document, constructs a path, downloads it or converts a graph to the private .gcx format. For a missing local copy, download separately on the source Mac. If access was revoked or the file changed, select it again. For an uncertain outcome check Grapher before repeating the request.
+
 ## Numerical limits
 
 - Expressions allow 192 characters, 96 tokens, 16 levels of parser recursion and tree height 12. Constant bounds and evaluation points allow 64 characters each and absolute values up to 1,000,000. The minimum interval width is 10⁻⁷. Parameter a ranges from −10 to 10. Intermediate magnitudes may not exceed 10¹². Trigonometric inputs are limited to ±1,000,000.
@@ -28,6 +34,7 @@ node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts-grapher.json
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256

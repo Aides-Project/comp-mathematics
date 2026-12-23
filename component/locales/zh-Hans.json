@@ -45,5 +45,16 @@
   "guide.input": "支持 x、a、pi、e、+、-、*、/、括号和 -16 至 16 的整数次幂。可用 sin、cos、tan（弧度）、abs、sqrt、exp 和 ln。一周写作 2*pi。",
   "guide.results": "每条曲线采样 161 点。横坐标显示横线表示未检测到孤立交点。相切处可能漏检，请缩小区间重新计算。积分误差为估计值。",
   "ui.bool.true": "是",
-  "ui.bool.false": "否"
+  "ui.bool.false": "否",
+  "connector.grapher.name": "绘图器文稿",
+  "view.grapher.name": "在绘图器中打开",
+  "grapher.accessibility": "核对所选文稿，经确认后在来源 Mac 上打开",
+  "grapher.empty": "请在装有绘图器的 Mac 上选择已有的 .gcx 文件。",
+  "grapher.error": "请检查权限，解锁所选 Mac，并确认绘图器和文稿可用。文件有变化时请重新选择。若结果未知，请先检查绘图器再决定是否重试。",
+  "grapher.browse": "所选位置",
+  "grapher.open": "在绘图器中打开",
+  "grapher.location": "来源 Mac 与文稿",
+  "grapher.guide": "请选择本地 .gcx 文件，打开前请核对文稿和设备。如果文件仅在云端，请先在来源 Mac 上单独下载。",
+  "grapher.name": "文稿",
+  "grapher.size": "大小（字节）"
 }

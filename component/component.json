@@ -8,10 +8,12 @@
   "license": "MIT",
   "keywords": ["mathematics", "calculator", "plot", "graph", "数学", "计算器", "函数", "绘图"],
   "connectors": [
-    {"id":"math","name":"Calculations","entry":"connector/math.json"}
+    {"id":"math","name":"Calculations","entry":"connector/math.json"},
+    {"id":"grapher","name":"Grapher Documents","entry":"connector/grapher.json"}
   ],
   "views": [
     {"id":"functions","name":"Functions","entry":"views/functions.json","requires":["connector:math"]},
-    {"id":"scatter","name":"Scatter Plot","entry":"views/scatter.json","requires":["connector:math"]}
+    {"id":"scatter","name":"Scatter Plot","entry":"views/scatter.json","requires":["connector:math"]},
+    {"id":"grapher","name":"Open in Grapher","entry":"views/grapher.json","requires":["connector:grapher"]}
   ]
 }

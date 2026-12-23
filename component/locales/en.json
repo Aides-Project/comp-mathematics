@@ -45,5 +45,16 @@
   "guide.input": "Use x, a, pi, e, +, -, *, /, parentheses and integer powers from −16 to 16. Functions include sin, cos, tan (radians), abs, sqrt, exp and ln. Write 2*pi for a full turn.",
   "guide.results": "Each curve uses 161 samples. A dash means no isolated crossing detected. Tangencies can be missed. Narrow the interval and recalculate to inspect details. Integral errors are estimates.",
   "ui.bool.true": "Yes",
-  "ui.bool.false": "No"
+  "ui.bool.false": "No",
+  "connector.grapher.name": "Grapher Documents",
+  "view.grapher.name": "Open in Grapher",
+  "grapher.accessibility": "Review a selected document and request approval to open it on its Mac",
+  "grapher.empty": "Select an existing .gcx file on the Mac with Grapher.",
+  "grapher.error": "Check access, unlock the selected Mac and verify that Grapher and the document are available there. Reselect changed files. If the outcome is unknown, check Grapher before retrying.",
+  "grapher.browse": "Selected location",
+  "grapher.open": "Open in Grapher",
+  "grapher.location": "Source Mac and document",
+  "grapher.guide": "Select a local .gcx file. Confirm the file and Mac before opening it. For cloud-only files, download separately on that Mac first.",
+  "grapher.name": "Document",
+  "grapher.size": "Size in bytes"
 }

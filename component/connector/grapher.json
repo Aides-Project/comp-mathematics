@@ -1,0 +1,56 @@
+{
+  "resources":[{"id":"apple","type":"resource"}],
+  "operations":[
+    {
+      "id":"browse","name":"List the selected Grapher location","aliases":["浏览所选绘图器位置"],
+      "availability":["view"],"effects":["read"],"resources":["apple"],
+      "execution":{"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.files"},"action":"read"},
+      "input":{
+        "type":"object","additionalProperties":false,"required":["folder","offset","limit","query"],
+        "properties":{
+          "folder":{"type":"string","maxLength":36},
+          "offset":{"type":"integer","minimum":0,"maximum":4096},
+          "limit":{"type":"integer","minimum":1,"maximum":100},
+          "query":{"type":"string","maxLength":512}
+        }
+      },
+      "output":{
+        "type":"object","additionalProperties":false,"required":["items","offset","more","status"],
+        "properties":{
+          "items":{"type":"array","maxItems":100,"items":{
+            "type":"object","additionalProperties":false,"required":["id","name","kind","version","status","location"],
+            "properties":{
+              "id":{"type":"string","format":"uuid"},
+              "name":{"type":"string","minLength":1,"maxLength":255},
+              "kind":{"type":"string","enum":["file","folder","package"]},
+              "version":{"type":"string","minLength":64,"maxLength":64},
+              "size":{"type":"integer","minimum":0},
+              "status":{"type":"string","enum":["local","cloudOnly","downloading","pendingUpload","synced","conflict","error","unknown"]},
+              "location":{"type":"string","enum":["local","iCloud","mounted","synced"]},
+              "issue":{"type":"string","enum":["signIn","iCloudUnavailable","noSpace","permission","offline","retry","download","refresh"]}
+            }
+          }},
+          "offset":{"type":"integer","minimum":0,"maximum":4096},
+          "more":{"type":"boolean"},
+          "status":{"type":"string","enum":["ok","empty","partial"]}
+        }
+      }
+    },
+    {
+      "id":"grapher","name":"Open the selected .gcx in Grapher","aliases":["在绘图器中打开所选 .gcx"],
+      "availability":["view"],"effects":["read","execute"],"resources":["apple"],
+      "execution":{"adapter":"host","capability":"apple","version":1,"profile":{"id":"apple.files"},"action":"execute"},
+      "input":{
+        "type":"object","additionalProperties":false,"required":["id","version"],
+        "properties":{
+          "id":{"type":"string","format":"uuid"},
+          "version":{"type":"string","minLength":64,"maxLength":64}
+        }
+      },
+      "output":{
+        "type":"object","additionalProperties":false,"required":["status"],
+        "properties":{"status":{"type":"string","enum":["ok"]}}
+      }
+    }
+  ]
+}

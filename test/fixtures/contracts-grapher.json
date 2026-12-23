@@ -1,0 +1,22 @@
+[
+  {"connector":"grapher","operation":"browse","caller":"view","input":{"folder":"","limit":100,"offset":0,"query":""},"expect":"accept","output":{"status":"ok","more":false,"offset":1,"items":[{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111","name":"example.gcx","size":234,"kind":"file","status":"local","location":"local"}]}},
+  {"connector":"grapher","operation":"browse","caller":"view","input":{"folder":"","limit":100,"offset":0,"query":""},"expect":"accept","output":{"status":"empty","more":false,"offset":0,"items":[]}},
+  {"connector":"grapher","operation":"browse","caller":"view","input":{"folder":"","limit":101,"offset":0,"query":""},"expect":"deny"},
+  {"connector":"grapher","operation":"browse","caller":"view","input":{"folder":"","limit":100,"offset":0,"query":"","path":"file"},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"accept","output":{"status":"ok"}},
+  {"connector":"grapher","operation":"grapher","caller":"agent","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"deny"},
+  {"connector":"grapher","operation":"browse","caller":"agent","input":{"folder":"","limit":100,"offset":0,"query":""},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"widget","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"deny"},
+  {"connector":"grapher","operation":"browse","caller":"widget","input":{"folder":"","limit":100,"offset":0,"query":""},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"automation","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"deny"},
+  {"connector":"grapher","operation":"browse","caller":"automation","input":{"folder":"","limit":100,"offset":0,"query":""},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"script","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"deny"},
+  {"connector":"grapher","operation":"browse","caller":"script","input":{"folder":"","limit":100,"offset":0,"query":""},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":""},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"example.gcx","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111","path":"example.gcx"},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111","device":"Mac"},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111","application":"other"},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555"},"expect":"deny"},
+  {"connector":"grapher","operation":"grapher","caller":"view","input":{"id":"aaaaaaaa-1111-4444-bbbb-555555555555","version":"1111111111111111111111111111111111111111111111111111111111111111"},"expect":"deny","output":{"status":"ok","content":"unrequested"}}
+]

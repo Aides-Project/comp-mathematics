@@ -1,0 +1,22 @@
+{
+  "presentationVersion":4,
+  "title":"@l10n:view.grapher.name",
+  "accessibility":"@l10n:grapher.accessibility",
+  "emptyState":"@l10n:grapher.empty",
+  "errorState":"@l10n:grapher.error",
+  "dataSources":[{
+    "id":"browse","operation":"browse","name":"@l10n:grapher.browse",
+    "input":{"folder":"","offset":0,"limit":100,"query":""}
+  }],
+  "actions":[{
+    "id":"grapher","operation":"grapher","name":"@l10n:grapher.open",
+    "input":{"id":"$row.id","version":"$row.version"}
+  }],
+  "layout":[
+    {"type":"binding","title":"@l10n:grapher.location"},
+    {"type":"text","text":"@l10n:grapher.guide"},
+    {"type":"list","source":"browse","title":"@l10n:grapher.browse","fields":["name","size"],
+     "columns":{"name":{"label":"@l10n:grapher.name"},"size":{"label":"@l10n:grapher.size"}},
+     "children":[{"type":"button","action":"grapher","title":"@l10n:grapher.open"}]}
+  ]
+}
