@@ -9,5 +9,9 @@
   "keywords": ["mathematics", "calculator", "plot", "graph", "数学", "计算器", "函数", "绘图"],
   "connectors": [
     {"id":"math","name":"Calculations","entry":"connector/math.json"}
+  ],
+  "views": [
+    {"id":"functions","name":"Functions","entry":"views/functions.json","requires":["connector:math"]},
+    {"id":"scatter","name":"Scatter Plot","entry":"views/scatter.json","requires":["connector:math"]}
   ]
 }

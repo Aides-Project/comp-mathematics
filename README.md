@@ -4,6 +4,12 @@ A bounded real calculator for Aides 0.8.1 and later. Computation runs offline in
 
 Use explicit multiplication, parentheses, decimal or scientific literals, constants `pi` (`π`) and `e`, variables `x` and `a`, and `+ - * / ^`. Powers require integers from −16 to 16. The functions are `sin`, `cos`, `tan` (radians), `sqrt`, `abs`, `ln` and `exp`. Multiplication and division group left to right. Power groups right to left and precedes unary minus.
 
+## Explore the charts
+
+Enable **Calculations** in the current Area and bind **Functions** or **Scatter Plot**. Both require the native v4 renderer with `plotView` version 1. Opening them performs no calculation. Choose **Calculate** after changing the parameter or bounds. The first example compares `a*sin(x)` with `cos(x)` from `0` to `2*pi`. With a set to 1 the two markers are at π/4 and 5π/4. Clear g for a single graph. The other modes operate on f alone.
+
+Select **Scatter Plot** for up to 256 decimal x,y pairs, one pair per line. Use the chart controls to zoom, inspect exact sample coordinates in a table or explicitly save a PNG or CSV. The CSV includes sampled points, segment breaks and any detected crossings. The formula is generated from the parsed expression and displayed using the host’s restricted TeX subset.
+
 ## Numerical limits
 
 - Expressions allow 192 characters, 96 tokens, 16 levels of parser recursion and tree height 12. Constant bounds and evaluation points allow 64 characters each and absolute values up to 1,000,000. The minimum interval width is 10⁻⁷. Parameter a ranges from −10 to 10. Intermediate magnitudes may not exceed 10¹². Trigonometric inputs are limited to ±1,000,000.
@@ -19,6 +25,7 @@ Use Node.js 24.12 or newer. Set AIDES_COMPONENT_CLI to the absolute path to cli/
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
+node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
@@ -27,3 +34,11 @@ node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
 Set AIDES_COMPONENT_RUNNER to an absolute debug AidesComponentRunner path to rerun the numerical tests inside QuickJS. Use synthetic data only.
+
+With AIDES_DEBUG_SERVER set to a compatible disposable debug AidesServer executable, test install, grant, action and removal for both offline pages.
+
+~~~sh
+for sample in compare scatter; do
+  node "$(dirname "$AIDES_COMPONENT_CLI")/isolated.mts" dist/*.zip "test/fixtures/$sample.json"
+done
+~~~

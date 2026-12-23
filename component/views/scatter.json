@@ -1,0 +1,19 @@
+{
+  "presentationVersion":4,
+  "title":"@l10n:view.scatter.name",
+  "accessibility":"@l10n:scatter.accessibility",
+  "emptyState":"@l10n:scatter.empty",
+  "errorState":"@l10n:math.error",
+  "state":{"points":"-2, 4\n-1, 1\n0, 0\n1, 1\n2, 4"},
+  "actions":[{"id":"calculate","operation":"calculate","name":"@l10n:action.scatter",
+              "input":{"mode":"scatter","points":"$state.points"}}],
+  "layout":[
+    {"type":"multiline","id":"points","title":"@l10n:field.points","required":true},
+    {"type":"button","action":"calculate","title":"@l10n:action.scatter"},
+    {"type":"plot","action":"calculate","title":"@l10n:view.scatter.name","fields":["graph"],"accessibility":"@l10n:graph.accessibility"},
+    {"type":"result","action":"calculate","title":"@l10n:result.title",
+     "fields":["samples","pairs","budget"],
+     "columns":{"samples":{"label":"@l10n:result.samples"},"pairs":{"label":"@l10n:error.pairs"},"budget":{"label":"@l10n:error.budget"}}},
+    {"type":"navigation","target":"functions","title":"@l10n:view.functions.name"}
+  ]
+}

@@ -1,0 +1,70 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,cpSync} from 'node:fs'
+import {tmpdir} from 'node:os'
+import {join} from 'node:path'
+import {execFileSync} from 'node:child_process'
+import {runInNewContext} from 'node:vm'
+
+const read = file => JSON.parse(readFileSync(file, 'utf8'))
+const cli = process.env.AIDES_COMPONENT_CLI ?? '.aides-tools/cli/index.mts'
+const run = (...args) => JSON.parse(execFileSync(process.execPath,[cli,...args,'--json'],{encoding:'utf8'}))
+const fixture = read('test/fixtures/compare.json')
+const page = read('component/views/functions.json')
+const scatter = read('component/views/scatter.json')
+function workspace(t) {
+  const dir = mkdtempSync(join(tmpdir(),'mathematics-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  return dir
+}
+function form(page) {
+  assert.equal(page.actions.length,1)
+  assert.equal(page.actions[0].operation,'calculate')
+  assert.equal(page.dataSources,undefined)
+  return Object.fromEntries(Object.entries(page.actions[0].input).map(([key,value])=>
+    [key,value.startsWith('$state.') ? page.state[value.slice(7)] : value]))
+}
+test('The real forms submit explicit, local calculations and negotiate native charts', () => {
+  const manifest = read('component/component.json')
+  assert.equal(manifest.minAidesVersion,'0.8.1')
+  for(const id of ['functions','scatter']) {
+    assert.deepEqual(manifest.views.find(view=>view.id===id).requires,['connector:math'])
+  }
+  assert.deepEqual(form(page),fixture.input)
+  assert.deepEqual(form(scatter),{mode:'scatter', points:scatter.state.points})
+  const {operations:[op]} = read('component/connector/math.json')
+  assert.deepEqual(op.effects,['read'])
+  assert.deepEqual(op.execution,{adapter:'javascript',script:'connector/scripts/calculate.js',reads:[]})
+  assert.equal(run('inspect').hostRequirements.plotView,1)
+})
+test('CLI checks projections from actual calculation outputs, including hidden fields and invalid data', t => {
+  const dir = workspace(t)
+  const source = readFileSync('component/connector/scripts/calculate.js','utf8')
+  const cases = [form(page), form(scatter), ...['solve','integrate','evaluate'].map(mode=>({...form(page),mode})),
+                {...form(page),f:'sqrt(-1)'}, {...form(page),f:'1/(x-1)'}, {...form(page),f:'sqrt(x^2)/pi'}]
+    .map(input=>({connector:'math',operation:'calculate',caller:'view',input,
+      output:runInNewContext(source+'\nmain(input)',{input},{timeout:1000}),expect:'accept'}))
+  assert.equal(cases[0].output.graph.intersections.length,2)
+  assert.equal(cases[1].output.graph.series[0].style,'scatter')
+  assert.equal(cases[5].output.status,'domain')
+  assert.equal(cases[6].output.gaps,true)
+  for(const output of [{status:'ok',latex:'\\input{file}'},{status:'ok',graph:{series:[{name:'x',style:'curve',points:[{x:0,y:1e13}]}]}}]) {
+    cases.push({...cases[0],output,expect:'deny'})
+  }
+  const file = join(dir,'forms.json')
+  writeFileSync(file,JSON.stringify(cases))
+  assert.equal(run('test','component',file).cases,cases.length)
+})
+test('English and Chinese cover all controls, and a partial third locale preserves inputs', t => {
+  const dir = workspace(t)
+  const copy = join(dir,'component')
+  cpSync('component',copy,{recursive:true})
+  const en = read('component/locales/en.json')
+  assert.deepEqual(Object.keys(read('component/locales/zh-Hans.json')).sort(),Object.keys(en).sort())
+  writeFileSync(join(copy,'locales/fr.json'),JSON.stringify({'view.functions.name':'Fonctions'}))
+  const {coverage,unused} = run('validate',copy).locales
+  assert.deepEqual(unused,[])
+  assert.equal(coverage.fr.translated,1)
+  assert.ok(coverage.fr.missing.includes('action.calculate'))
+  assert.deepEqual(form(read(join(copy,'views/functions.json'))),fixture.input)
+})
