@@ -1,0 +1,14 @@
+[
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"evaluate","f":"a*x^2","x":"pi/2","a":2},"output":{"status":"ok","value":4.934802200544679},"expect":"accept"},
+  {"connector":"math","operation":"calculate","caller":"agent","input":{"mode":"integrate","f":"sin(x)","lower":"0","upper":"pi"},"output":{"status":"ok","integral":2,"errorEstimate":1e-10},"expect":"accept"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"solve","f":"x^2+1","lower":"-1","upper":"1"},"output":{"status":"ok","roots":[]},"expect":"accept"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"scatter","points":"0,1"},"output":{"status":"ok","graph":{"series":[{"name":"(x, y)","style":"scatter","points":[{"x":0,"y":1}]}]}},"expect":"accept"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"plot","a":11},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"plot","f":"x","upper":3},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"execute"},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"solve","source":"a"},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"view","input":{"mode":"scatter"},"output":{"status":"ok","graph":{"series":[{"name":"A","style":"scatter","points":[{"x":0,"y":1,"code":"x"}]}]}},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"widget","input":{"mode":"evaluate","f":"1"},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"script","input":{"mode":"evaluate","f":"1"},"expect":"deny"},
+  {"connector":"math","operation":"calculate","caller":"automation","input":{"mode":"evaluate","f":"1"},"expect":"deny"}
+]

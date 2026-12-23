@@ -1,0 +1,59 @@
+{
+  "operations": [{
+    "id": "calculate",
+    "name": "Calculate and plot",
+    "description": "Use a real expression f in x and parameter a, with explicit multiplication, radians and integer powers from -16 to 16. Examples include sin(x), a*x^2, sqrt(x), ln(x). Use x for evaluate, lower and upper for plot, solve f=0 or integrate f. Bounds accept constants such as 2*pi. Only plot compares with optional g. Scatter accepts one decimal x,y pair per line. Roots and error estimates are numerical and can be incomplete.",
+    "aliases": ["数值积分", "求根", "散点图", "函数交点", "求值"],
+    "examples": ["Compare sin(x) with cos(x) from 0 to 2*pi", "Integrate x^2 from 0 to 1"],
+    "effects": ["read"],
+    "availability": ["view", "agent"],
+    "execution": {"adapter":"javascript","script":"connector/scripts/calculate.js","reads":[]},
+    "input": {
+      "type":"object","additionalProperties":false,"required":["mode"],
+      "properties":{
+        "mode":{"type":"string","enum":["evaluate","plot","solve","integrate","scatter"]},
+        "f":{"type":"string","maxLength":192},
+        "g":{"type":"string","maxLength":192},
+        "a":{"type":"number","minimum":-10,"maximum":10},
+        "x":{"type":"string","maxLength":64},
+        "lower":{"type":"string","maxLength":64},
+        "upper":{"type":"string","maxLength":64},
+        "points":{"type":"string","maxLength":8192}
+      }
+    },
+    "output":{
+      "type":"object","additionalProperties":false,"required":["status"],
+      "properties":{
+        "status":{"type":"string","enum":["ok","syntax","domain","range","budget","pairs"]},
+        "syntax":{"type":"boolean"},"domain":{"type":"boolean"},"range":{"type":"boolean"},
+        "budget":{"type":"boolean"},"pairs":{"type":"boolean"},
+        "latex":{"type":"string","maxLength":1024},"comparison":{"type":"string","maxLength":1024},
+        "value":{"type":"number"},"integral":{"type":"number"},"errorEstimate":{"type":"number"},
+        "samples":{"type":"integer","minimum":1,"maximum":322},
+        "roots":{"type":"array","maxItems":64,"items":{"type":"number"}},
+        "residual":{"type":"number"},"coincident":{"type":"boolean"},"gaps":{"type":"boolean"},
+        "graph":{
+          "type":"object","additionalProperties":false,"required":["series"],
+          "properties":{
+            "xRange":{"type":"array","minItems":2,"maxItems":2,"items":{"type":"number"}},
+            "series":{"type":"array","minItems":1,"maxItems":2,"items":{
+              "type":"object","additionalProperties":false,"required":["name","style","points"],
+              "properties":{
+                "name":{"type":"string","maxLength":80},
+                "style":{"type":"string","enum":["curve","scatter"]},
+                "points":{"type":"array","minItems":1,"maxItems":256,"items":{
+                  "type":"object","additionalProperties":false,"required":["x","y"],
+                  "properties":{"x":{"type":"number"},"y":{"type":"number"},"move":{"type":"boolean"}}
+                }}
+              }
+            }},
+            "intersections":{"type":"array","maxItems":64,"items":{
+              "type":"object","additionalProperties":false,"required":["x","y"],
+              "properties":{"x":{"type":"number"},"y":{"type":"number"}}
+            }}
+          }
+        }
+      }
+    }
+  }]
+}

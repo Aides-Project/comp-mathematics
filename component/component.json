@@ -1,12 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "writing",
-  "name": "Writing",
+  "id": "mathematics",
+  "name": "Mathematics",
   "version": "1.0.0",
-  "minAidesVersion": "0.5.0",
-  "description": "Polish a paragraph while preserving its meaning.",
+  "minAidesVersion": "0.8.1",
+  "description": "Compare functions, explore samples, find roots and estimate definite integrals offline.",
   "license": "MIT",
-  "skills": [
-    { "id": "example", "name": "Edit prose", "entry": "skills/example/SKILL.md" }
+  "keywords": ["mathematics", "calculator", "plot", "graph", "数学", "计算器", "函数", "绘图"],
+  "connectors": [
+    {"id":"math","name":"Calculations","entry":"connector/math.json"}
   ]
 }

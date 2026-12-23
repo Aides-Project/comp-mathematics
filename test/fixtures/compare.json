@@ -1,0 +1,4 @@
+{
+  "connector":"math","page":"functions","operation":"calculate","trigger":"action",
+  "input":{"mode":"plot","f":"a*sin(x)","g":"cos(x)","a":1,"lower":"0","upper":"2*pi","x":"pi/4"}
+}
