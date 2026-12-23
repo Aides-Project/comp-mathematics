@@ -54,7 +54,7 @@ function parse(text, constant = false) {
   return tree
 }
 
-function tex(tree) {
+function tex(tree, outer = true) {
   const {op, left, right} = tree
   if (!left) return op === 'pi' ? '\\pi' : tree.display ?? op
   const l = tex(left)
@@ -65,7 +65,8 @@ function tex(tree) {
   const r = tex(right)
   if (op === '^') return '(' + l + ')^{' + r + '}'
   if (op === '/') return '\\frac{' + l + '}{' + r + '}'
-  return '(' + l + (op === '*' ? ' \\cdot ' : ' ' + op + ' ') + r + ')'
+  const inner = l + (op === '*' ? ' \\cdot ' : ' ' + op + ' ') + r
+  return outer ? '(' + inner + ')' : inner
 }
 
 // Evaluate both a single point and a whole sampling interval. Reject unsafe
@@ -154,7 +155,7 @@ function build(text, a, cost) {
       return safe(lo,mid,depth-1) && safe(mid,hi,depth-1)
     }
   }
-  return {value, safe, latex:tex(tree)}
+  return {value, safe, latex:tex(tree, false)}
 }
 
 function constant(text, cost) {
@@ -273,6 +274,14 @@ function scatter(text) {
   return {status:'ok',samples:points.length,graph:{series:[{name:'(x, y)',style:'scatter',points}]}}
 }
 
+// Keep numeric values and CSV samples at full precision. Short, separate
+// labels avoid splitting a number halfway across a narrow result column.
+function display(n) {
+  const v = Number(n.toPrecision(9))
+  return (Math.abs(v) >= 1e9 || (v !== 0 && Math.abs(v) < 1e-4))
+    ? v.toExponential(5) : String(v)
+}
+
 function main(input) {
   try {
     const {mode, a = 1} = input
@@ -285,6 +294,7 @@ function main(input) {
     if (mode === 'evaluate') {
       output.value = f.value(constant(input.x ?? '0', cost))
       if (output.value === null) reject('domain')
+      output.displayValue = display(output.value)
       return output
     }
     const lo = constant(input.lower, cost), hi = constant(input.upper, cost)
@@ -302,6 +312,12 @@ function main(input) {
     }
     if (mode === 'solve') crossings(xs, f, null, first, null, output)
     if (mode === 'integrate') integrate(f, xs, first, output)
+    if (output.roots) output.displayRoots = output.roots.map(display)
+    if (output.residual !== undefined) output.displayResidual = display(output.residual)
+    if (output.integral !== undefined) {
+      output.displayIntegral = display(output.integral)
+      output.displayError = display(output.errorEstimate)
+    }
     output.samples = output.graph.series.reduce((n,s) => n + s.points.length, 0)
     return output
   } catch (error) {

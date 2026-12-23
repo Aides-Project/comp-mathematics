@@ -111,3 +111,15 @@ test('Size, recursion, resolution, sample and time bounds stop large requests', 
   assert.equal(interval('plot','x','0','1e-10').status,'range')
   assert.equal(interval('integrate','exp(20*x)','0','1').status,'budget')
 })
+
+test('Narrow result labels preserve the full underlying coordinates and estimates', () => {
+  const result = calculate(compare)
+  assert.equal(result.latex,'f(x) = a \\cdot \\sin(x)')
+  assert.equal(result.roots[0],result.graph.intersections[0].x)
+  assert.equal(result.displayRoots[0],'0.785398163')
+  assert.ok(result.displayResidual.length<=12)
+  const integral = interval('integrate','sin(x)','0','pi')
+  assert.equal(integral.displayIntegral,'2')
+  assert.ok(integral.displayError.length<=12)
+  assert.equal(evaluate('1/3').displayValue,'0.333333333')
+})
