@@ -123,3 +123,26 @@ test('Narrow result labels preserve the full underlying coordinates and estimate
   assert.ok(integral.displayError.length<=12)
   assert.equal(evaluate('1/3').displayValue,'0.333333333')
 })
+
+test('Symmetric integration preserves small contributions and rejects discontinuities', () => {
+  for (const [f,answer] of [['1e10*x',0], ['1e10*x+1',2], ['1e11',2e11], ['x^2+x^3',2/3], ['abs(x)',1]]) {
+    const result = interval('integrate',f)
+    assert.equal(result.status,'ok', f)
+    close(result.integral,answer,1e-8)
+    assert.ok(result.errorEstimate <= 1e-8)
+  }
+  assert.equal(interval('integrate','1/x').status,'domain')
+  assert.equal(interval('integrate','1/(x+0.017)').status,'domain')
+})
+
+test('Underflow cannot manufacture zeros or scatter points', () => {
+  for (const f of ['1e-200*1e-200','1e-320/1e10','1e-100^4']) {
+    assert.deepEqual(interval('solve',f),{status:'range',range:true},f)
+  }
+  assert.equal(evaluate('1e-320/1e-320').value,1)
+  assert.equal(evaluate('0*1e-320').value,0)
+  for (const points of ['1e-324,5','1,-1e-400','1,1e999']) {
+    assert.deepEqual(calculate({mode:'scatter',points}),{status:'pairs',pairs:true})
+  }
+  assert.equal(calculate({mode:'scatter',points:'-0e-400,0'}).status,'ok')
+})

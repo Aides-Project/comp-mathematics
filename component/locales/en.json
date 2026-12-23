@@ -38,7 +38,7 @@
   "result.gaps": "Undefined or uncertain segments omitted",
   "error.syntax": "Invalid expression. Check the notation below.",
   "error.domain": "Undefined or outside the supported domain. Check for poles or reduce the interval.",
-  "error.range": "Invalid range. Use increasing bounds within ±1,000,000, at least 0.0000001 apart.",
+  "error.range": "Check for numerical underflow or overflow. Use increasing bounds within ±1,000,000, at least 0.0000001 apart.",
   "error.budget": "Limit reached. Use fewer points, a simpler function or a narrower interval.",
   "error.pairs": "Invalid data. Use decimal pairs like -1.5, 2.",
   "guide.title": "Notation and accuracy",
