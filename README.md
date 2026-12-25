@@ -4,8 +4,6 @@
 
 Mathematics is an offline calculator for exploring real functions and small sets of data in Aides. Plot two curves to see where they meet, or estimate the signed area under a curve over a chosen interval. Results are numerical approximations.
 
-Mathematics is in development and has no official catalog listing yet.
-
 ## Features
 
 - Evaluate a function at a point, find real roots or estimate a definite integral.
@@ -15,7 +13,7 @@ Mathematics is in development and has no official catalog listing yet.
 
 ## Getting started
 
-1. In a disposable Aides debug workspace with Mathematics installed, add it to an Area. Enable **Calculations** and bind **Functions**. For the data example, also bind **Scatter Plot**.
+1. After installing Mathematics, add it to an Area. Enable **Calculations** and connect the **Functions** view to it. For the data example, connect **Scatter Plot** as well.
 2. Open **Functions** and choose **Calculate** to compare the two default curves. Opening the view alone runs no calculation.
 3. Adjust **Parameter a** or the interval and choose **Calculate** again. Clear the optional **g(x)** field for a single curve. Only the plot mode uses **g(x)**.
 
@@ -59,9 +57,9 @@ Use Aides 0.8.1 or later with the native v4 renderer, `plotView` version 1 and t
 
 ## Permissions
 
-**Calculations** runs in an isolated Aides runner without child operations, storage, network or system access. It cannot call **Grapher Documents** or convert plots into `.gcx` files.
+The Functions and Scatter Plot views can use **Calculations**. If you also allow Agent access, you can request a calculation in Chat. The calculation itself runs in an isolated Aides runner without child operations, storage, network or system access. It cannot call **Grapher Documents** or convert plots into `.gcx` files.
 
-Bind **Grapher Documents** separately to **Open in Grapher**. Select a single local `.gcx` file when possible. Selecting a folder lets the view list metadata for its contents. Only the host uses the selected reference and current file version. No script reads the document or constructs a path.
+To open an existing file, connect **Grapher Documents** separately to **Open in Grapher**. Only the view can request file actions. Select a single local `.gcx` file when possible. Selecting a folder lets the view list metadata for its contents. The host checks the selected file and its current version. No script reads the document or constructs a path.
 
 Check the file and source Mac before confirming the request. Grapher may come to the foreground. For a cloud-only file, download it separately on that Mac first. If access was revoked or the file changed, select it again. If the outcome is uncertain, check Grapher before repeating the request.
 
@@ -70,6 +68,7 @@ Check the file and source Mac before confirming the request. Grapher may come to
 Use Node.js 24.12 or newer. Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts in a checkout of Aides-Project/components at the reviewed workflow revision. Run these commands from this repository.
 
 ~~~sh
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
