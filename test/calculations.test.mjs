@@ -120,6 +120,7 @@ test('Narrow result labels preserve the full underlying coordinates and estimate
   assert.ok(result.displayResidual.length<=12)
   const integral = interval('integrate','sin(x)','0','pi')
   assert.equal(integral.displayIntegral,'2')
+  assert.equal(integral.integralEstimate,'≈ 2, ε ≈ '+integral.displayError)
   assert.ok(integral.displayError.length<=12)
   assert.equal(evaluate('1/3').displayValue,'0.333333333')
 })
@@ -145,4 +146,51 @@ test('Underflow cannot manufacture zeros or scatter points', () => {
     assert.deepEqual(calculate({mode:'scatter',points}),{status:'pairs',pairs:true})
   }
   assert.equal(calculate({mode:'scatter',points:'-0e-400,0'}).status,'ok')
+})
+
+test('Chat retains two bounded curves in order and never fills a skipped discontinuity', () => {
+  const result = calculate(compare)
+  assert.ok(result.preview.length <= 47)
+  assert.equal(result.previewCount,result.preview.length)
+  for(const p of result.preview) assert.equal(p.move,false)
+  assert.equal(result.rootSummary, result.displayRoots.join(', '))
+  for (const [i, series] of result.graph.series.entries()) {
+    const points = result.preview.filter(p=>p.series === (i ? 'g' : 'f'))
+    assert.ok(points.length > 2)
+    assert.deepEqual([points[0].x,points.at(-1).x],result.graph.xRange)
+    for (const [j,p] of points.entries()) {
+      if (j) assert.ok(p.x > points[j-1].x)
+      assert.ok(series.points.some(q=>q.x === p.x && q.y === p.y))
+    }
+  }
+  const poles = interval('solve','1/(x^2-0.2)')
+  for(const x of [-Math.sqrt(0.2),Math.sqrt(0.2)]) {
+    assert.equal(poles.preview.find(p=>p.x > x).move,true)
+  }
+  assert.equal(interval('solve','x^2+1').rootSummary,'—')
+  const point = evaluate('a*x','1/2',4)
+  assert.equal(point.scope,'x = 0.5, a = 4')
+  assert.equal(point.preview,undefined)
+  assert.equal(evaluate('ln(-1)').preview,undefined)
+})
+
+test('Scatter previews preserve both data ranges and input order without connecting points', () => {
+  const points = Array.from({length:256},(_,i)=>[i,-i])
+  points[11] = [10000,10]
+  points[12] = [-9000,-8000]
+  points[13] = [4,7000]
+  const {preview,graph,previewCount} = calculate({mode:'scatter',points:points.join('\n')})
+  assert.equal(previewCount,preview.length)
+  assert.ok(preview.length <= 47 && preview.length > 2)
+  assert.equal(graph.series[0].points.length,256)
+  assert.ok(preview.every(p=>p.series==='scatter' && p.move===false))
+  for(const [axis,i] of [['x',0],['y',1]]) {
+    for(const fn of [Math.min, Math.max]) {
+      assert.equal(fn(...preview.map(p=>p[axis])),fn(...points.map(p=>p[i])))
+    }
+  }
+  const indices = preview.map(p=>points.findIndex(([x,y])=>p.x===x && p.y===y))
+  assert.ok(indices.every((n,i)=>n>=0 && (!i || n>indices[i-1])))
+  assert.deepEqual(calculate({mode:'scatter',points:'1,2\n1,2'}).preview,
+    [{series:'scatter',x:1,y:2,move:false},{series:'scatter',x:1,y:2,move:false}])
 })

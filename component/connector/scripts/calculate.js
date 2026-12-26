@@ -288,6 +288,41 @@ function integrate(f, xs, samples, output) {
   output.errorEstimate = error
 }
 
+// One summary row leaves 47 rows for the chart. Keep actual samples in
+// source order. An omitted move must still break the displayed segment.
+function preview(series) {
+  const limit = Math.floor(47 / series.length)
+  const rows = []
+  for (const [index, item] of series.entries()) {
+    const points = item.points
+    const scatter = item.style === 'scatter'
+    const name = scatter ? 'scatter' : index === 0 ? 'f' : 'g'
+    const keep = new Set()
+    if (points.length > limit) {
+      // Keep both data ranges, including an isolated outlier in a scatter plot.
+      for (const axis of ['x','y']) {
+        let low = 0, high = 0
+        for (let i = 1; i < points.length; i++) {
+          if (points[i][axis] < points[low][axis]) low = i
+          if (points[i][axis] > points[high][axis]) high = i
+        }
+        keep.add(low)
+        keep.add(high)
+      }
+      const count = limit - keep.size
+      for (let j = 0; j < count; j++) keep.add(Math.round(j * (points.length - 1) / (count - 1)))
+    }
+    let move = false
+    for (const [i, point] of points.entries()) {
+      if (point.move) move = true
+      if (keep.size && !keep.has(i)) continue
+      rows.push({series:name, x:point.x, y:point.y, move:!scatter && move})
+      move = false
+    }
+  }
+  return rows
+}
+
 function scatter(text) {
   if (typeof text !== 'string' || text.length > 8192 || !text.trim()) reject('pairs')
   const rows = text.trim().split(/\r?\n/)
@@ -302,7 +337,10 @@ function scatter(text) {
     })
     return {x,y}
   })
-  return {status:'ok',samples:points.length,graph:{series:[{name:'(x, y)',style:'scatter',points}]}}
+  const series = [{name:'(x, y)',style:'scatter',points}]
+  const sample = preview(series)
+  return {status:'ok',samples:points.length,graph:{series},scope:'n = ' + points.length,
+    preview:sample,previewCount:sample.length}
 }
 
 // Keep numeric values and CSV samples at full precision. Short, separate
@@ -323,7 +361,9 @@ function main(input) {
     const f = build(input.f, a, cost)
     const output = {status:'ok', latex:'f(x) = ' + f.latex}
     if (mode === 'evaluate') {
-      output.value = f.value(constant(input.x ?? '0', cost))
+      const x = constant(input.x ?? '0', cost)
+      output.scope = 'x = ' + x + ', a = ' + a
+      output.value = f.value(x)
       if (output.value === null) reject('domain')
       output.displayValue = display(output.value)
       return output
@@ -344,13 +384,20 @@ function main(input) {
     }
     if (mode === 'solve') crossings(xs, f, null, first, null, output)
     if (mode === 'integrate') integrate(f, xs, first, output)
-    if (output.roots) output.displayRoots = output.roots.map(display)
+    if (output.roots) {
+      output.displayRoots = output.roots.map(display)
+      output.rootSummary = output.displayRoots.join(', ') || '—'
+    }
     if (output.residual !== undefined) output.displayResidual = display(output.residual)
     if (output.integral !== undefined) {
       output.displayIntegral = display(output.integral)
       output.displayError = display(output.errorEstimate)
+      output.integralEstimate = '≈ ' + output.displayIntegral + ', ε ≈ ' + output.displayError
     }
     output.samples = output.graph.series.reduce((n,s) => n + s.points.length, 0)
+    output.scope = 'x ∈ [' + lo + ', ' + hi + '], a = ' + a + ', n = ' + output.samples
+    output.preview = preview(output.graph.series)
+    output.previewCount = output.preview.length
     return output
   } catch (error) {
     if (!['syntax','range','domain','budget','pairs'].includes(error)) throw error

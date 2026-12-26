@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+### Added
+
+- Inspect formulas, approximate values and sampled curves or scatter points in Chat after an authorized calculation. This version requires Aides 0.8.3 with chat summaries.
+- Keep curve breaks and scatter ranges in the preview. Opening a Grapher document still requires a separate selection and confirmation.
+
 ## 1.0.0
 
 ### Added

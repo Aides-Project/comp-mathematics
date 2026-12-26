@@ -4,6 +4,11 @@
   "accessibility":"@l10n:functions.accessibility",
   "emptyState":"@l10n:functions.empty",
   "errorState":"@l10n:math.error",
+  "chat":[{
+    "mode":"summary","connector":"math","operation":"calculate","layout":"chart",
+    "fields":["status","latex","comparison","scope","displayValue","integralEstimate","rootSummary","previewCount",
+              "preview.series","preview.x","preview.y","preview.move"]
+  }],
   "state":{"mode":"plot","f":"a*sin(x)","g":"cos(x)","a":1,"lower":"0","upper":"2*pi","x":"pi/4"},
   "actions":[{
     "id":"calculate","operation":"calculate","name":"@l10n:action.calculate",
@@ -19,7 +24,7 @@
     {"type":"row","children":[
       {"type":"input","id":"lower","title":"@l10n:field.lower"},
       {"type":"input","id":"upper","title":"@l10n:field.upper"},
-      {"type":"input","id":"x","title":"@l10n:field.x"}
+      {"type":"input","id":"x","title":"@l10n:field.evaluationPoint"}
     ]},
     {"type":"button","action":"calculate","title":"@l10n:action.calculate"},
     {"type":"formula","action":"calculate","fields":["latex"],"title":"@l10n:formula.f"},
@@ -47,6 +52,7 @@
       {"type":"text","text":"@l10n:guide.input"},
       {"type":"text","text":"@l10n:guide.results"}
     ]},
+    {"type":"text","text":"@l10n:preview.credit"},
     {"type":"navigation","target":"scatter","title":"@l10n:view.scatter.name"}
   ]
 }

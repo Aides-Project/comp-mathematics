@@ -19,6 +19,10 @@ Mathematics is an offline calculator for exploring real functions and small sets
 
 ## Examples
 
+### Preview a calculation in Chat
+
+After granting Agent access to **Calculations**, ask in Chat, “Compare sin(x) and cos(x) from 0 to 2*pi.” The read-only card shows formulas, approximate values and a sampled plot. It uses up to 47 original points across the plotted series and keeps breaks between segments. Scatter previews preserve the data range on both axes. Use **Functions** or **Scatter Plot** for a full calculation. Opening a card does not recalculate or launch Grapher.
+
 ### Compare two curves
 
 With `f(x) = a*sin(x)`, `g(x) = cos(x)` and `a = 1`, use `0` and `2*pi` as the interval bounds. The graph marks crossings at approximately π/4 and 5π/4 on the x-axis.
@@ -45,7 +49,7 @@ Use explicit multiplication, parentheses, decimal or scientific literals, consta
 
 ## Requirements
 
-Use Aides 0.8.1 or later with the native v4 renderer, `plotView` version 1 and the Apple files capability (version 1). No external account is required. Opening a document also requires Grapher and a local copy of the file on the selected Mac.
+Use Aides 0.8.3 or later with the native v4 renderer, `plotView` version 1, `chatSummary` version 1 and the Apple files capability (version 1). No external account is required. Opening a document also requires Grapher and a local copy of the file on the selected Mac.
 
 ### Numerical limits
 
@@ -68,7 +72,7 @@ Check the file and source Mac before confirming the request. Grapher may come to
 Use Node.js 24.12 or newer. Set AIDES_COMPONENT_CLI to the absolute path to cli/index.mts in a checkout of Aides-Project/components at the reviewed workflow revision. Run these commands from this repository.
 
 ~~~sh
-node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales

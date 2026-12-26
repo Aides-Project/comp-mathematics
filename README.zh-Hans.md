@@ -19,6 +19,10 @@
 
 ## 示例 {#examples}
 
+### 查看聊天预览
+
+授予 Agent “数学计算”权限后，在聊天中输入“比较 0 到 2*pi 区间上的 sin(x) 和 cos(x)”。只读卡片会显示公式、近似值和抽样图。各系列合计最多显示 47 个原始点，曲线保留断点，散点保留两个坐标轴的数据范围。需要完整计算时，请在“函数”或“散点图”中操作。打开卡片不会重新计算或启动绘图器。
+
 ### 比较两条曲线
 
 将 `f(x)` 设为 `a*sin(x)`，`g(x)` 设为 `cos(x)`，参数 `a` 设为 `1`。区间起点和终点分别输入 `0` 和 `2*pi`。图中应标出两个交点，横坐标约为 π/4 和 5π/4。
@@ -45,7 +49,7 @@
 
 ## 使用条件 {#requirements}
 
-需要 Aides 0.8.1 或更高版本，支持原生渲染器 v4、`plotView` v1 和 Apple 文件能力 v1。无需外部账户。打开文稿还需要所选 Mac 已安装绘图器，并且文稿在该设备上有本地副本。
+需要 Aides 0.8.3 或更高版本，支持原生渲染器 v4、`plotView` v1、`chatSummary` v1 和 Apple 文件能力 v1。无需外部账户。打开文稿还需要所选 Mac 已安装绘图器，并且文稿在该设备上有本地副本。
 
 ### 数值限制
 
@@ -68,7 +72,7 @@
 使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为 Aides-Project/components 仓中 cli/index.mts 的绝对路径，工具版本须与工作流中固定的已审阅提交一致。在本仓根目录运行以下命令。
 
 ~~~sh
-node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
+node "$AIDES_COMPONENT_CLI" publication check --version 1.1.0
 node "$AIDES_COMPONENT_CLI" inspect
 node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales

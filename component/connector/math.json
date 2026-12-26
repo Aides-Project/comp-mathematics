@@ -2,7 +2,7 @@
   "operations": [{
     "id": "calculate",
     "name": "Calculate and plot",
-    "description": "Use a real expression f in x and parameter a, with explicit multiplication, radians and integer powers from -16 to 16. Examples include sin(x), a*x^2, sqrt(x), ln(x). Use x for evaluate, lower and upper for plot, solve f=0 or integrate f. Bounds accept constants such as 2*pi. Only plot compares with optional g. Scatter accepts one decimal x,y pair per line. Roots and error estimates are numerical and can be incomplete.",
+    "description": "Use a real expression f in x and parameter a, with explicit multiplication, radians and integer powers from -16 to 16. Examples include sin(x), a*x^2, sqrt(x), ln(x). Use x for evaluate, lower and upper for plot, solve f=0 or integrate f. Bounds accept constants such as 2*pi. Only plot compares with optional g. Scatter accepts one decimal x,y pair per line. Report numerical approximations. A missing isolated root does not prove absence. Use preview only as a sampled guide and never connect scatter points or bridge gaps. Grapher requires a separate file selection in its View.",
     "aliases": ["数值积分", "求根", "散点图", "函数交点", "求值"],
     "examples": ["Compare sin(x) with cos(x) from 0 to 2*pi", "Integrate x^2 from 0 to 1"],
     "effects": ["read"],
@@ -35,6 +35,19 @@
         "samples":{"type":"integer","minimum":1,"maximum":322},
         "roots":{"type":"array","maxItems":64,"items":{"type":"number"}},
         "residual":{"type":"number"},"coincident":{"type":"boolean"},"gaps":{"type":"boolean"},
+        "scope":{"type":"string","maxLength":160},
+        "rootSummary":{"type":"string","maxLength":1664},
+        "previewCount":{"type":"integer","minimum":1,"maximum":47},
+        "integralEstimate":{"type":"string","maxLength":64},
+        "preview":{"type":"array","minItems":1,"maxItems":47,"items":{
+          "type":"object","additionalProperties":false,"required":["series","x","y","move"],
+          "properties":{
+            "series":{"type":"string","enum":["f","g","scatter"]},
+            "x":{"type":"number","minimum":-1000000000000,"maximum":1000000000000},
+            "y":{"type":"number","minimum":-1000000000000,"maximum":1000000000000},
+            "move":{"type":"boolean"}
+          }
+        }},
         "graph":{
           "type":"object","additionalProperties":false,"required":["series"],
           "properties":{

@@ -8,7 +8,7 @@ import {runInNewContext} from 'node:vm'
 
 const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const cli = process.env.AIDES_COMPONENT_CLI ?? '.aides-tools/cli/index.mts'
-const run = (...args) => JSON.parse(execFileSync(process.execPath,[cli,...args,'--json'],{encoding:'utf8'}))
+const run = (...args) => JSON.parse(execFileSync(process.execPath,[cli,...args,'--json'],{encoding:'utf8',stdio:'pipe'}))
 const fixture = read('test/fixtures/compare.json')
 const page = read('component/views/functions.json')
 const scatter = read('component/views/scatter.json')
@@ -26,7 +26,7 @@ function form(page) {
 }
 test('The real forms submit explicit, local calculations and negotiate native charts', () => {
   const manifest = read('component/component.json')
-  assert.equal(manifest.minAidesVersion,'0.8.1')
+  assert.equal(manifest.minAidesVersion,'0.8.3')
   for(const id of ['functions','scatter']) {
     assert.deepEqual(manifest.views.find(view=>view.id===id).requires,['connector:math'])
   }
@@ -87,6 +87,51 @@ test('Grapher requires its own View, binding, versioned selection and explicit a
     assert.deepEqual(op.resources,['apple'])
     assert.equal(op.input.additionalProperties,false)
   }
-  assert.deepEqual(run('inspect').hostRequirements,{apple:1,plotView:1})
+  assert.deepEqual(run('inspect').hostRequirements,{apple:1,plotView:1,chatSummary:1})
   assert.equal(run('test','component','test/fixtures/contracts-grapher.json').cases,20)
+})
+
+test('Only the approved calculation has a chat projection, with localized status and approximation cues', () => {
+  assert.equal(scatter.chat,undefined)
+  assert.equal(read('component/views/grapher.json').chat,undefined)
+  assert.deepEqual(page.chat,[{mode:'summary',connector:'math',operation:'calculate',layout:'chart',
+    fields:['status','latex','comparison','scope','displayValue','integralEstimate','rootSummary','previewCount',
+            'preview.series','preview.x','preview.y','preview.move']}])
+  assert.deepEqual(run('inspect').chatPages,['views/functions.json'])
+  const {operations:[op]} = read('component/connector/math.json')
+  assert.deepEqual(op.availability,['view','agent'])
+  const result = page.layout.find(item=>item.type==='result')
+  for(const tag of ['en','zh-Hans']) {
+    const copy = read('component/locales/'+tag+'.json')
+    assert.ok(copy[page.emptyState.slice(6)])
+    assert.ok(copy['preview.credit'].includes('47'))
+    for(const key of page.chat[0].fields) {
+      const label = result.columns[key]?.label.slice(6) ?? 'field.'+key.split('.').at(-1)
+      assert.ok(copy[label],label)
+    }
+    for(const status of op.output.properties.status.enum) assert.ok(copy['ui.status.'+status])
+    assert.ok(copy['result.integral'].includes('≈'))
+  }
+})
+test('CLI accepts Agent samples and rejects extra fields, altered coordinates and Grapher attempts', t => {
+  const dir = workspace(t)
+  const source = readFileSync('component/connector/scripts/calculate.js','utf8')
+  const cases = [form(page),form(scatter),{mode:'evaluate',f:'sqrt(-1)'},{mode:'solve',f:'x^2+1',lower:'0',upper:'1'}]
+    .map(input=>({connector:'math',operation:'calculate',caller:'agent',input,
+      output:runInNewContext(source+'\nmain(input)',{input},{timeout:1000}),expect:'accept'}))
+  const point = {series:'f',x:1,y:2,move:false}
+  for(const preview of [[{...point,url:'somewhere'}],[{...point,x:1e13}],
+      [{...point,series:'executable'}],[{series:'f',x:1,y:2}],Array(48).fill(point)]) {
+    cases.push({...cases[0],output:{status:'ok',preview},expect:'deny'})
+  }
+  const file = join(dir,'chat.json')
+  writeFileSync(file,JSON.stringify(cases))
+  assert.equal(run('test','component',file).cases,cases.length)
+  const copy = join(dir,'component')
+  cpSync('component',copy,{recursive:true})
+  for (const patch of [{fields:['graph']},{fields:['preview.url']},{action:'grapher'},
+      {connector:'grapher',operation:'grapher'},{onOpen:'calculate'}]) {
+    writeFileSync(join(copy,'views/functions.json'), JSON.stringify({...page,chat:[{...page.chat[0],...patch}]}))
+    assert.throws(()=>run('validate',copy),e=>e.status===1 && JSON.parse(e.stderr).field.includes('/chat'))
+  }
 })
